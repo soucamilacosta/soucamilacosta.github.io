@@ -1001,7 +1001,10 @@ const MARCAS = {
              estilo: "Minimalista e científica", estilo_en: "Minimal and science-led", tom: "Direto e didático", tom_en: "Straightforward and educational" },
   garnier: { nome: "Garnier", logo: "midia/marcas/garnier.png", fundo: "#FFFFFF", cores: ["#213C2B", "#8FC150", "#FFFFFF"],
              estilo: "Fresca e acessível", estilo_en: "Fresh and accessible", tom: "Próximo e direto", tom_en: "Warm and straightforward",
-             conceito: "O hidratante que mora na minha geladeira", conceito_en: "The moisturizer that lives in my fridge" }
+             conceito: "O hidratante que mora na minha geladeira", conceito_en: "The moisturizer that lives in my fridge" },
+  growth: { nome: "Growth Supplements", logo: "midia/marcas/growth.png", fundo: "#111111", cores: ["#EA3338", "#489EE1", "#111111"],
+             estilo: "Esportiva e chamativa", estilo_en: "Sporty and bold", tom: "Direto, de treino", tom_en: "Straight-talking, gym energy",
+             conceito: "O cardápio de sobremesas do pós-treino", conceito_en: "The post-workout dessert menu" }
 };
 
 const DADOS = {
@@ -1100,7 +1103,8 @@ const DADOS = {
                { titulo: "Cif Limpeza Milagrosa: 3 descobertas num fogão só", marca: "cif", video: "midia/nichos/casa-e-comida/3.mp4", capa: "midia/nichos/casa-e-comida/3.jpg" }].concat(vids("casa-e-comida").slice(3)) },
     { nome: "Fitness & Saúde", nome_en: "Fitness & Health", pasta: "fitness-e-saude",
       inclui: ["Fitness", "Suplementos"],                    inclui_en: ["Fitness", "Supplements"],
-      videos: [{ titulo: "Bold Doce de Leite", marca: "bold", video: "midia/destaques/2.mp4", capa: "midia/destaques/2.jpg" }].concat(vids("fitness-e-saude").slice(1)) },
+      videos: [{ titulo: "Bold Doce de Leite", marca: "bold", video: "midia/destaques/2.mp4", capa: "midia/destaques/2.jpg" },
+               { titulo: "Growth Whey Protein 80% Chocolate com Morango", marca: "growth", video: "midia/nichos/fitness-e-saude/2-growth.mp4", capa: "midia/nichos/fitness-e-saude/2.jpg" }].concat(vids("fitness-e-saude").slice(2)) },
     { nome: "Lifestyle",       nome_en: "Lifestyle",        pasta: "lifestyle",
       inclui: ["Maternidade", "Viagem"],                     inclui_en: ["Motherhood", "Travel"], videos: vids("lifestyle") },
     { nome: "Tech & Carros",   nome_en: "Tech & Cars",      pasta: "tech-e-carros",
