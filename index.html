@@ -179,6 +179,16 @@ h2.titulo .cursiva{position:relative;display:inline-block;margin-left:.18em;font
 .nicho-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
 .nicho-card .leg{display:flex;justify-content:space-between;margin-top:10px;font-family:Anton,Impact,sans-serif;font-size:16px;text-transform:uppercase}
 .nicho-card .leg .num{color:var(--terra)}
+.nicho-card .fmt{margin-top:6px;font-size:12px;line-height:1.35;color:var(--marrom)}
+.nicho-card .fmt b{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px;color:var(--terra)}
+.fotos{padding:90px 0}
+.fotos h2 .cursiva{color:var(--terra)}
+.fotos-sub{font-size:14px;color:var(--cinza);margin:14px 0 28px}
+.fotos-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.foto-card{margin:0}
+.foto-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border:1.5px solid var(--marrom)}
+.foto-card figcaption{margin-top:8px;font-size:12px;line-height:1.35}
+.foto-card figcaption strong{display:block;font-family:Anton,Impact,sans-serif;font-size:15px;text-transform:uppercase;font-weight:400}
 .marca-card{display:flex;gap:10px;align-items:center;margin-top:10px;padding:8px;border:1.5px solid var(--marrom);background:#fff}
 .marca-card .logo{flex:0 0 92px;height:52px;border-radius:6px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box}
 .marca-card .logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
@@ -342,6 +352,7 @@ body.travado{overflow:hidden}
       <a class="lk" href="#sobre" data-t="nav_sobre">Sobre mim</a>
       <a class="lk" href="#destaques" data-t="nav_dest">Destaques</a>
       <a class="lk" href="#nichos" data-t="nav_nichos">Nichos</a>
+      <a class="lk" href="#fotos" data-t="nav_fotos">Fotos</a>
     </nav>
     <a class="logo" href="#inicio" id="logo">Camila Costa</a>
     <nav class="nav-lado dir" aria-label="Menu">
@@ -359,6 +370,7 @@ body.travado{overflow:hidden}
     <a href="#sobre" data-t="nav_sobre">Sobre mim</a>
     <a href="#destaques" data-t="nav_dest">Destaques</a>
     <a href="#nichos" data-t="nav_nichos">Nichos</a>
+    <a href="#fotos" data-t="nav_fotos">Fotos</a>
     <a href="#elogios" data-t="nav_elogios">O que as marcas falam</a>
     <a href="#servicos" data-t="nav_serv">Serviços</a>
     <a href="#contato" data-t="nav_contato">Contato</a>
@@ -432,6 +444,15 @@ body.travado{overflow:hidden}
       <p class="inclui" id="inclui"></p>
       <p class="aviso" id="aviso">mínimo 3 vídeos: com menos, tire o nicho</p>
       <div class="nicho-grade" id="nichoGrade" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- 4b. FOTOS COM PRODUTO -->
+  <section class="fotos" id="fotos">
+    <div class="wrap">
+      <h2 class="titulo"><span data-t="fotos_titulo">Fotos com</span> <span class="cursiva" data-t="fotos_cursiva">produto</span></h2>
+      <p class="fotos-sub" data-t="fotos_sub">Eu com cada produto dos vídeos: foto pra post, anúncio e página de produto.</p>
+      <div class="fotos-grade" id="fotosGrade"></div>
     </div>
   </section>
 
@@ -522,6 +543,7 @@ const TEXTOS = {
     form_produto_ph: 'O que vamos divulgar?', form_prazo_ph: 'Ex.: até 20/12', form_enviando: 'Enviando...',
     form_sub: 'Cinco respostas rápidas e eu te chamo no WhatsApp.', form_nome_ph: 'Como posso te chamar?', form_empresa_ph: 'Nome da marca', form_enviar: 'Enviar pedido',
     form_ok: 'Recebi! Te chamo em breve.', form_erro: 'Não consegui enviar agora. Me chama direto:',
+    nav_fotos: 'Fotos', fotos_titulo: 'Fotos com', fotos_cursiva: 'produto', fotos_sub: 'Eu com cada produto dos vídeos: foto pra post, anúncio e página de produto.', formato: 'Formato',
     assistir: 'Assistir', titulo_pagina: 'Camila Costa · portfólio UGC'
   },
   en: {
@@ -553,6 +575,7 @@ const TEXTOS = {
     form_produto_ph: 'What are we promoting?', form_prazo_ph: 'E.g.: by Dec 20', form_enviando: 'Sending...',
     form_sub: "Five quick answers and I'll message you on WhatsApp.", form_nome_ph: 'What should I call you?', form_empresa_ph: 'Brand name', form_enviar: 'Send request',
     form_ok: "Got it! I'll get back to you soon.", form_erro: "I couldn't send it right now. Message me directly:",
+    nav_fotos: 'Photos', fotos_titulo: 'Photos with the', fotos_cursiva: 'product', fotos_sub: 'Me with each product from my videos: photos for posts, ads and product pages.', formato: 'Format',
     assistir: 'Watch', titulo_pagina: 'Camila Costa · UGC portfolio'
   }
 };
@@ -809,7 +832,7 @@ function montarDestaques() {
       caminho: 'midia/destaques/' + (i + 1) + '.mp4'
     }));
     card.appendChild(el('div', 'tit', titulo ? esc(titulo) : lacunaTxt('título curto')));
-    const meta = [tr(d, 'nicho'), d.formato].filter(Boolean).map(esc).join(' · ');
+    const meta = [tr(d, 'nicho'), tr(d, 'formato')].filter(Boolean).map(esc).join(' · ');
     card.appendChild(el('div', 'meta', meta || lacunaTxt('nicho · formato (ADS, review, unboxing, tutorial, nativo)')));
     const cm = cardMarca(d.marca); if (cm) card.appendChild(cm);
     g.appendChild(card);
@@ -859,6 +882,7 @@ function abrirNicho(i, mudarLink) {
       onErro: () => { if (k < videos.length) { falhas++; checar(); } }
     }));
     card.appendChild(el('div', 'leg', '<span>/ ' + esc(tr(n, 'nome')) + '</span><span class="num">' + numero + '</span>'));
+    if (tr(v, 'formato')) card.appendChild(el('div', 'fmt', '<b>' + esc(t('formato')) + ':</b> ' + esc(tr(v, 'formato'))));
     const cm = cardMarca(v.marca); if (cm) card.appendChild(cm);
     grade.appendChild(card);
   }
@@ -866,6 +890,19 @@ function abrirNicho(i, mudarLink) {
   if (mudarLink) {
     try { const u = new URL(location.href); u.searchParams.set('c', n.pasta || slug(n.nome)); history.replaceState(null, '', u); } catch (e) {}
   }
+}
+
+function montarFotos() {
+  const g = $('#fotosGrade');
+  if (!g) return;
+  g.innerHTML = '';
+  (DADOS.fotos || []).forEach(f => {
+    const m = MARCAS[f.marca] || {};
+    const fig = el('figure', 'foto-card', '<img src="' + esc(f.foto) + '" alt="' + esc((m.nome || '') + ' · ' + tr(f, 'produto')) + '" loading="lazy">' +
+      '<figcaption><strong>' + esc(m.nome || f.marca) + '</strong>' + esc(tr(f, 'produto')) + '</figcaption>');
+    g.appendChild(fig);
+  });
+  $('#fotos').style.display = (DADOS.fotos || []).length ? '' : 'none';
 }
 
 function montarElogios() {
@@ -958,6 +995,7 @@ function montarTudo() {
   montarMarcas();
   montarDestaques();
   montarNichos();
+  montarFotos();
   montarElogios();
   montarServicos();
   montarContato();
@@ -1004,7 +1042,10 @@ const MARCAS = {
              conceito: "O hidratante que mora na minha geladeira", conceito_en: "The moisturizer that lives in my fridge" },
   growth: { nome: "Growth Supplements", logo: "midia/marcas/growth.png", fundo: "#111111", cores: ["#EA3338", "#489EE1", "#111111"],
              estilo: "Esportiva e chamativa", estilo_en: "Sporty and bold", tom: "Direto, de treino", tom_en: "Straight-talking, gym energy",
-             conceito: "O cardápio de sobremesas do pós-treino", conceito_en: "The post-workout dessert menu" }
+             conceito: "O cardápio de sobremesas do pós-treino", conceito_en: "The post-workout dessert menu" },
+  bigboom: { nome: "BigBoom", logo: "midia/marcas/bigboom.png", fundo: "#FFFFFF", cores: ["#FA7591", "#1AC3E3", "#E8344E"],
+             estilo: "Colorida e divertida", estilo_en: "Colorful and playful", tom: "Leve, de treino", tom_en: "Light, gym energy",
+             conceito: "O que tem dentro de 1 dose", conceito_en: "What's inside one serving" }
 };
 
 const DADOS = {
@@ -1079,32 +1120,47 @@ const DADOS = {
   // titulo | nicho | formato: ADS, review, unboxing, tutorial ou nativo
   // video: arquivo .mp4 vertical | capa: imagem opcional | res: resultado real (ex.: "116 vendas")
   destaques: [
-    { titulo: "Clear Detox Diário: cabelo pós-treino", titulo_en: "Clear Daily Detox: post-workout hair", nicho: "Beleza", nicho_en: "Beauty", marca: "clear", formato: "review · vídeo conceito", video: "midia/destaques/1.mp4", capa: "midia/destaques/1.jpg", res: "", res_en: "" },
-    { titulo: "Bold Doce de Leite: o lanche das 3 da tarde", titulo_en: "Bold Dulce de Leche: the 3 p.m. snack", nicho: "Fitness & Saúde", nicho_en: "Fitness & Health", marca: "bold", formato: "review · vídeo conceito", video: "midia/destaques/2.mp4", capa: "midia/destaques/2.jpg", res: "", res_en: "" },
-    { titulo: "L'Oréal Solar Expertise FPS 70: o sol e o melasma", titulo_en: "L'Oréal Solar Expertise SPF 70: sun and melasma", nicho: "Beleza", nicho_en: "Beauty", marca: "loreal-paris", formato: "review · vídeo conceito", video: "midia/destaques/3-v2.mp4", capa: "midia/destaques/3.jpg", res: "", res_en: "" }
+    { titulo: "Clear Detox Diário: cabelo pós-treino", titulo_en: "Clear Daily Detox: post-workout hair", nicho: "Beleza", nicho_en: "Beauty", marca: "clear", formato: "B-roll narrado · review · vídeo conceito", formato_en: "Narrated B-roll · review · concept video", video: "midia/destaques/1.mp4", capa: "midia/destaques/1.jpg", res: "", res_en: "" },
+    { titulo: "Bold Doce de Leite: o lanche das 3 da tarde", titulo_en: "Bold Dulce de Leche: the 3 p.m. snack", nicho: "Fitness & Saúde", nicho_en: "Fitness & Health", marca: "bold", formato: "Review · B-roll narrado · vídeo conceito", formato_en: "Review · narrated B-roll · concept video", video: "midia/destaques/2.mp4", capa: "midia/destaques/2.jpg", res: "", res_en: "" },
+    { titulo: "L'Oréal Solar Expertise FPS 70: o sol e o melasma", titulo_en: "L'Oréal Solar Expertise SPF 70: sun and melasma", nicho: "Beleza", nicho_en: "Beauty", marca: "loreal-paris", formato: "Storytelling com objeto · review · vídeo conceito", formato_en: "Object storytelling · review · concept video", video: "midia/destaques/3-v2.mp4", capa: "midia/destaques/3.jpg", res: "", res_en: "" }
   ],
 
   // Abas de nichos, agrupadas pra não poluir. Cada aba precisa de pelo menos 3 vídeos.
   // Coloque os vídeos em midia/nichos/PASTA/1.mp4, 2.mp4, 3.mp4...
   // Link de uma aba pra mandar nas plataformas: seusite/?c=PASTA (ex.: ?c=beleza). Também aceita ?c=skincare.
+  // Fotos dela com o produto de cada vídeo (midia/fotos/). foto | marca | produto
+  fotos: [
+    { foto: "midia/fotos/10-bigboom.jpg",  marca: "bigboom",      produto: "Creatina 3 em 1 Melancia", produto_en: "3-in-1 Creatine, Watermelon" },
+    { foto: "midia/fotos/1-clear.jpg",     marca: "clear",        produto: "Shampoo Detox Diário", produto_en: "Daily Detox shampoo" },
+    { foto: "midia/fotos/2-bold.jpg",      marca: "bold",         produto: "Barra Doce de Leite", produto_en: "Dulce de Leche bar" },
+    { foto: "midia/fotos/6-omo.jpg",       marca: "omo",          produto: "OMO Todo Ciclo em pó", produto_en: "OMO All Cycle powder" },
+    { foto: "midia/fotos/8-cif.jpg",       marca: "cif",          produto: "Cif Limpeza Milagrosa", produto_en: "Cif Miracle Cleaner" },
+    { foto: "midia/fotos/4-principia.jpg", marca: "principia",    produto: "Gel de Limpeza GL-01", produto_en: "GL-01 Cleansing Gel" },
+    { foto: "midia/fotos/7-heineken.jpg",  marca: "heineken",     produto: "Heineken 0.0", produto_en: "Heineken 0.0" },
+    { foto: "midia/fotos/3-loreal.jpg",    marca: "loreal-paris", produto: "Solar Expertise FPS 70", produto_en: "Solar Expertise SPF 70" },
+    { foto: "midia/fotos/5-garnier.jpg",   marca: "garnier",      produto: "Hialurônico Toque Seco", produto_en: "Hyaluronic Dry Touch" },
+    { foto: "midia/fotos/9-growth.jpg",    marca: "growth",       produto: "Whey Protein 80%", produto_en: "Whey Protein 80%" }
+  ],
+
   nichos: [
     { nome: "Beleza",          nome_en: "Beauty",           pasta: "beleza",
       inclui: ["Beleza", "Skincare", "Maquiagem", "Cabelo"], inclui_en: ["Beauty", "Skincare", "Makeup", "Hair"],
-      videos: [{ titulo: "Clear Detox Diário", marca: "clear", video: "midia/destaques/1.mp4", capa: "midia/destaques/1.jpg" },
-               { titulo: "L'Oréal Solar Expertise", marca: "loreal-paris", video: "midia/destaques/3-v2.mp4", capa: "midia/destaques/3.jpg" },
-               { titulo: "Principia GL-01: eu do treino × eu do GL-01", marca: "principia", video: "midia/nichos/beleza/3-principia-v2.mp4", capa: "midia/nichos/beleza/3.jpg" },
-               { titulo: "Garnier Hialurônico Toque Seco", marca: "garnier", video: "midia/nichos/beleza/4-garnier.mp4", capa: "midia/nichos/beleza/4.jpg" }].concat(vids("beleza").slice(4)) },
+      videos: [{ titulo: "Clear Detox Diário", formato: "B-roll narrado · review", formato_en: "Narrated B-roll · review", marca: "clear", video: "midia/destaques/1.mp4", capa: "midia/destaques/1.jpg" },
+               { titulo: "L'Oréal Solar Expertise", formato: "Storytelling com objeto · review", formato_en: "Object storytelling · review", marca: "loreal-paris", video: "midia/destaques/3-v2.mp4", capa: "midia/destaques/3.jpg" },
+               { titulo: "Principia GL-01: eu do treino × eu do GL-01", formato: "Personagem (eu × eu) · tela dividida", formato_en: "Character (me vs. me) · split screen", marca: "principia", video: "midia/nichos/beleza/3-principia-v2.mp4", capa: "midia/nichos/beleza/3.jpg" },
+               { titulo: "Garnier Hialurônico Toque Seco", formato: "B-roll narrado · gancho POV", formato_en: "Narrated B-roll · POV hook", marca: "garnier", video: "midia/nichos/beleza/4-garnier.mp4", capa: "midia/nichos/beleza/4.jpg" }].concat(vids("beleza").slice(4)) },
     { nome: "Moda",            nome_en: "Fashion",          pasta: "moda",
       inclui: ["Roupas", "Acessórios", "Óculos"],            inclui_en: ["Clothing", "Accessories", "Eyewear"], videos: vids("moda") },
     { nome: "Casa & Comida",   nome_en: "Home & Food",      pasta: "casa-e-comida",
       inclui: ["Casa e decoração", "Comida", "Bebidas"],     inclui_en: ["Home & decor", "Food", "Drinks"],
-      videos: [{ titulo: "OMO Todo Ciclo em pó", marca: "omo", video: "midia/nichos/casa-e-comida/1.mp4", capa: "midia/nichos/casa-e-comida/1.jpg" },
-               { titulo: "Heineken 0.0: F1 em casa", marca: "heineken", video: "midia/nichos/casa-e-comida/2.mp4", capa: "midia/nichos/casa-e-comida/2.jpg" },
-               { titulo: "Cif Limpeza Milagrosa: 3 descobertas num fogão só", marca: "cif", video: "midia/nichos/casa-e-comida/3.mp4", capa: "midia/nichos/casa-e-comida/3.jpg" }].concat(vids("casa-e-comida").slice(3)) },
+      videos: [{ titulo: "OMO Todo Ciclo em pó", formato: "Review · B-roll narrado", formato_en: "Review · narrated B-roll", marca: "omo", video: "midia/nichos/casa-e-comida/1.mp4", capa: "midia/nichos/casa-e-comida/1.jpg" },
+               { titulo: "Heineken 0.0: F1 em casa", formato: "B-roll narrado · gancho POV", formato_en: "Narrated B-roll · POV hook", marca: "heineken", video: "midia/nichos/casa-e-comida/2.mp4", capa: "midia/nichos/casa-e-comida/2.jpg" },
+               { titulo: "Cif Limpeza Milagrosa: 3 descobertas num fogão só", formato: "Série de descobertas · antes e depois", formato_en: "Discovery series · before and after", marca: "cif", video: "midia/nichos/casa-e-comida/3.mp4", capa: "midia/nichos/casa-e-comida/3.jpg" }].concat(vids("casa-e-comida").slice(3)) },
     { nome: "Fitness & Saúde", nome_en: "Fitness & Health", pasta: "fitness-e-saude",
       inclui: ["Fitness", "Suplementos"],                    inclui_en: ["Fitness", "Supplements"],
-      videos: [{ titulo: "Bold Doce de Leite", marca: "bold", video: "midia/destaques/2.mp4", capa: "midia/destaques/2.jpg" },
-               { titulo: "Growth Whey Protein 80% Chocolate com Morango", marca: "growth", video: "midia/nichos/fitness-e-saude/2-growth-legenda.mp4", capa: "midia/nichos/fitness-e-saude/2.jpg" }].concat(vids("fitness-e-saude").slice(2)) },
+      videos: [{ titulo: "Bold Doce de Leite", formato: "Review · B-roll narrado", formato_en: "Review · narrated B-roll", marca: "bold", video: "midia/destaques/2.mp4", capa: "midia/destaques/2.jpg" },
+               { titulo: "Growth Whey Protein 80% Chocolate com Morango", formato: "Personagem · esquete", formato_en: "Character · skit", marca: "growth", video: "midia/nichos/fitness-e-saude/2-growth-legenda.mp4", capa: "midia/nichos/fitness-e-saude/2.jpg" },
+               { titulo: "BigBoom Creatina 3 em 1 Melancia: o que tem dentro de 1 dose", formato: "Comparação com números · unboxing", formato_en: "Numbers comparison · unboxing", marca: "bigboom", video: "midia/nichos/fitness-e-saude/3-bigboom.mp4", capa: "midia/nichos/fitness-e-saude/3.jpg" }].concat(vids("fitness-e-saude").slice(3)) },
     { nome: "Lifestyle",       nome_en: "Lifestyle",        pasta: "lifestyle",
       inclui: ["Maternidade", "Viagem"],                     inclui_en: ["Motherhood", "Travel"], videos: vids("lifestyle") },
     { nome: "Tech & Carros",   nome_en: "Tech & Cars",      pasta: "tech-e-carros",
