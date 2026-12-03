@@ -899,7 +899,7 @@ function montarFotos() {
   (DADOS.fotos || []).forEach(f => {
     const m = MARCAS[f.marca] || {};
     const fig = el('figure', 'foto-card', '<img src="' + esc(f.foto) + '" alt="' + esc((m.nome || '') + ' · ' + tr(f, 'produto')) + '" loading="lazy">' +
-      '<figcaption><strong>' + esc(m.nome || f.marca) + '</strong>' + esc(tr(f, 'produto')) + '</figcaption>');
+      '<figcaption><strong>' + esc(m.nome || tr(f, 'rotulo') || f.marca) + '</strong>' + esc(tr(f, 'produto')) + '</figcaption>');
     g.appendChild(fig);
   });
   $('#fotos').style.display = (DADOS.fotos || []).length ? '' : 'none';
@@ -1130,6 +1130,7 @@ const DADOS = {
   // Link de uma aba pra mandar nas plataformas: seusite/?c=PASTA (ex.: ?c=beleza). Também aceita ?c=skincare.
   // Fotos dela com o produto de cada vídeo (midia/fotos/). foto | marca | produto
   fotos: [
+    { foto: "midia/fotos/11-moda.jpg",     marca: "", rotulo: "Moda", rotulo_en: "Fashion", produto: "1 conjunto, 3 lugares (vídeo conceito)", produto_en: "1 set, 3 places (concept video)" },
     { foto: "midia/fotos/10-bigboom.jpg",  marca: "bigboom",      produto: "Creatina 3 em 1 Melancia", produto_en: "3-in-1 Creatine, Watermelon" },
     { foto: "midia/fotos/1-clear.jpg",     marca: "clear",        produto: "Shampoo Detox Diário", produto_en: "Daily Detox shampoo" },
     { foto: "midia/fotos/2-bold.jpg",      marca: "bold",         produto: "Barra Doce de Leite", produto_en: "Dulce de Leche bar" },
@@ -1150,7 +1151,8 @@ const DADOS = {
                { titulo: "Principia GL-01: eu do treino × eu do GL-01", formato: "Personagem (eu × eu) · tela dividida", formato_en: "Character (me vs. me) · split screen", marca: "principia", video: "midia/nichos/beleza/3-principia-v2.mp4", capa: "midia/nichos/beleza/3.jpg" },
                { titulo: "Garnier Hialurônico Toque Seco", formato: "B-roll narrado · gancho POV", formato_en: "Narrated B-roll · POV hook", marca: "garnier", video: "midia/nichos/beleza/4-garnier.mp4", capa: "midia/nichos/beleza/4.jpg" }].concat(vids("beleza").slice(4)) },
     { nome: "Moda",            nome_en: "Fashion",          pasta: "moda",
-      inclui: ["Roupas", "Acessórios", "Óculos"],            inclui_en: ["Clothing", "Accessories", "Eyewear"], videos: vids("moda") },
+      inclui: ["Roupas", "Acessórios", "Óculos"],            inclui_en: ["Clothing", "Accessories", "Eyewear"],
+      videos: [{ titulo: "1 conjunto, 3 lugares: academia, mercado e almoço", formato: "Produto na rua · vídeo conceito", formato_en: "Product on the street · concept video", video: "midia/nichos/moda/1-conjunto.mp4", capa: "midia/nichos/moda/1.jpg" }].concat(vids("moda").slice(1)) },
     { nome: "Casa & Comida",   nome_en: "Home & Food",      pasta: "casa-e-comida",
       inclui: ["Casa e decoração", "Comida", "Bebidas"],     inclui_en: ["Home & decor", "Food", "Drinks"],
       videos: [{ titulo: "OMO Todo Ciclo em pó", formato: "Review · B-roll narrado", formato_en: "Review · narrated B-roll", marca: "omo", video: "midia/nichos/casa-e-comida/1.mp4", capa: "midia/nichos/casa-e-comida/1.jpg" },
