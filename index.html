@@ -1045,7 +1045,10 @@ const MARCAS = {
              conceito: "O cardápio de sobremesas do pós-treino", conceito_en: "The post-workout dessert menu" },
   bigboom: { nome: "BigBoom", logo: "midia/marcas/bigboom.png", fundo: "#FFFFFF", cores: ["#FA7591", "#1AC3E3", "#E8344E"],
              estilo: "Colorida e divertida", estilo_en: "Colorful and playful", tom: "Leve, de treino", tom_en: "Light, gym energy",
-             conceito: "O que tem dentro de 1 dose", conceito_en: "What's inside one serving" }
+             conceito: "O que tem dentro de 1 dose", conceito_en: "What's inside one serving" },
+  gatorade: { nome: "Gatorade", logo: "midia/marcas/gatorade.png", fundo: "#FFFFFF", cores: ["#F47B20", "#E8344E", "#111111"],
+             estilo: "Esportiva e intensa", estilo_en: "Sporty and intense", tom: "Direto, de treino", tom_en: "Direct, gym energy",
+             conceito: "O placar do suor", conceito_en: "The sweat scoreboard" }
 };
 
 const DADOS = {
@@ -1130,6 +1133,7 @@ const DADOS = {
   // Link de uma aba pra mandar nas plataformas: seusite/?c=PASTA (ex.: ?c=beleza). Também aceita ?c=skincare.
   // Fotos dela com o produto de cada vídeo (midia/fotos/). foto | marca | produto
   fotos: [
+    { foto: "midia/fotos/12-gatorade.jpg", marca: "gatorade",     produto: "Isotônico Morango e Maracujá", produto_en: "Strawberry Passion Fruit sports drink" },
     { foto: "midia/fotos/11-moda.jpg",     marca: "", rotulo: "Moda", rotulo_en: "Fashion", produto: "1 conjunto, 3 lugares (vídeo conceito)", produto_en: "1 set, 3 places (concept video)" },
     { foto: "midia/fotos/10-bigboom.jpg",  marca: "bigboom",      produto: "Creatina 3 em 1 Melancia", produto_en: "3-in-1 Creatine, Watermelon" },
     { foto: "midia/fotos/1-clear.jpg",     marca: "clear",        produto: "Shampoo Detox Diário", produto_en: "Daily Detox shampoo" },
@@ -1164,7 +1168,8 @@ const DADOS = {
                { titulo: "Growth Whey Protein 80% Chocolate com Morango", formato: "Personagem · cena encenada", formato_en: "Character · acted scene", marca: "growth", video: "midia/nichos/fitness-e-saude/2-growth-legenda.mp4", capa: "midia/nichos/fitness-e-saude/2.jpg" },
                { titulo: "BigBoom Creatina 3 em 1 Melancia: o que tem dentro de 1 dose", formato: "Comparação com números · unboxing", formato_en: "Numbers comparison · unboxing", marca: "bigboom", video: "midia/nichos/fitness-e-saude/3-bigboom.mp4", capa: "midia/nichos/fitness-e-saude/3.jpg" }].concat(vids("fitness-e-saude").slice(3)) },
     { nome: "Lifestyle",       nome_en: "Lifestyle",        pasta: "lifestyle",
-      inclui: ["Maternidade", "Viagem"],                     inclui_en: ["Motherhood", "Travel"], videos: vids("lifestyle") },
+      inclui: ["Maternidade", "Viagem"],                     inclui_en: ["Motherhood", "Travel"],
+      videos: [{ titulo: "Gatorade Morango e Maracujá: o placar do suor de uma mãe que treina", formato: "Vlog \"um dia como…\" · B-roll narrado", formato_en: "\"Day in the life\" vlog · narrated B-roll", marca: "gatorade", video: "midia/nichos/lifestyle/1-gatorade.mp4", capa: "midia/nichos/lifestyle/1.jpg" }].concat(vids("lifestyle").slice(1)) },
     { nome: "Tech & Carros",   nome_en: "Tech & Cars",      pasta: "tech-e-carros",
       inclui: ["Tech", "Carros"],                            inclui_en: ["Tech", "Cars"], videos: vids("tech-e-carros") }
   ],
