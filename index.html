@@ -1123,9 +1123,9 @@ const DADOS = {
   // titulo | nicho | formato: ADS, review, unboxing, tutorial ou nativo
   // video: arquivo .mp4 vertical | capa: imagem opcional | res: resultado real (ex.: "116 vendas")
   destaques: [
-    { titulo: "Clear Detox Diário: cabelo pós-treino", titulo_en: "Clear Daily Detox: post-workout hair", nicho: "Beleza", nicho_en: "Beauty", marca: "clear", formato: "B-roll narrado · review · vídeo conceito", formato_en: "Narrated B-roll · review · concept video", video: "midia/destaques/1.mp4", capa: "midia/destaques/1.jpg", res: "", res_en: "" },
-    { titulo: "Bold Doce de Leite: o lanche das 3 da tarde", titulo_en: "Bold Dulce de Leche: the 3 p.m. snack", nicho: "Fitness & Saúde", nicho_en: "Fitness & Health", marca: "bold", formato: "Review · B-roll narrado · vídeo conceito", formato_en: "Review · narrated B-roll · concept video", video: "midia/destaques/2.mp4", capa: "midia/destaques/2.jpg", res: "", res_en: "" },
-    { titulo: "L'Oréal Solar Expertise FPS 70: o sol e o melasma", titulo_en: "L'Oréal Solar Expertise SPF 70: sun and melasma", nicho: "Beleza", nicho_en: "Beauty", marca: "loreal-paris", formato: "Storytelling com objeto · review · vídeo conceito", formato_en: "Object storytelling · review · concept video", video: "midia/destaques/3-v2.mp4", capa: "midia/destaques/3.jpg", res: "", res_en: "" }
+    { titulo: "Clear Detox Diário: cabelo pós-treino", titulo_en: "Clear Daily Detox: post-workout hair", nicho: "Beleza", nicho_en: "Beauty", marca: "clear", formato: "B-roll narrado · review · vídeo conceito", formato_en: "Narrated B-roll · review · concept video", video: "midia/destaques/1-mate.mp4", capa: "midia/destaques/1.jpg", res: "", res_en: "" },
+    { titulo: "Bold Doce de Leite: o lanche das 3 da tarde", titulo_en: "Bold Dulce de Leche: the 3 p.m. snack", nicho: "Fitness & Saúde", nicho_en: "Fitness & Health", marca: "bold", formato: "Review · B-roll narrado · vídeo conceito", formato_en: "Review · narrated B-roll · concept video", video: "midia/destaques/2-mate.mp4", capa: "midia/destaques/2.jpg", res: "", res_en: "" },
+    { titulo: "L'Oréal Solar Expertise FPS 70: o sol e o melasma", titulo_en: "L'Oréal Solar Expertise SPF 70: sun and melasma", nicho: "Beleza", nicho_en: "Beauty", marca: "loreal-paris", formato: "Storytelling com objeto · review · vídeo conceito", formato_en: "Object storytelling · review · concept video", video: "midia/destaques/3-v2-mate.mp4", capa: "midia/destaques/3.jpg", res: "", res_en: "" }
   ],
 
   // Abas de nichos, agrupadas pra não poluir. Cada aba precisa de pelo menos 3 vídeos.
@@ -1150,26 +1150,26 @@ const DADOS = {
   nichos: [
     { nome: "Beleza",          nome_en: "Beauty",           pasta: "beleza",
       inclui: ["Beleza", "Skincare", "Maquiagem", "Cabelo"], inclui_en: ["Beauty", "Skincare", "Makeup", "Hair"],
-      videos: [{ titulo: "Clear Detox Diário", formato: "B-roll narrado · review", formato_en: "Narrated B-roll · review", marca: "clear", video: "midia/destaques/1.mp4", capa: "midia/destaques/1.jpg" },
-               { titulo: "L'Oréal Solar Expertise", formato: "Storytelling com objeto · review", formato_en: "Object storytelling · review", marca: "loreal-paris", video: "midia/destaques/3-v2.mp4", capa: "midia/destaques/3.jpg" },
-               { titulo: "Principia GL-01: eu do treino × eu do GL-01", formato: "Personagem (eu × eu) · tela dividida", formato_en: "Character (me vs. me) · split screen", marca: "principia", video: "midia/nichos/beleza/3-principia-v2.mp4", capa: "midia/nichos/beleza/3.jpg" },
-               { titulo: "Garnier Hialurônico Toque Seco", formato: "B-roll narrado · gancho POV", formato_en: "Narrated B-roll · POV hook", marca: "garnier", video: "midia/nichos/beleza/4-garnier.mp4", capa: "midia/nichos/beleza/4.jpg" }].concat(vids("beleza").slice(4)) },
+      videos: [{ titulo: "Clear Detox Diário", formato: "B-roll narrado · review", formato_en: "Narrated B-roll · review", marca: "clear", video: "midia/destaques/1-mate.mp4", capa: "midia/destaques/1.jpg" },
+               { titulo: "L'Oréal Solar Expertise", formato: "Storytelling com objeto · review", formato_en: "Object storytelling · review", marca: "loreal-paris", video: "midia/destaques/3-v2-mate.mp4", capa: "midia/destaques/3.jpg" },
+               { titulo: "Principia GL-01: eu do treino × eu do GL-01", formato: "Personagem (eu × eu) · tela dividida", formato_en: "Character (me vs. me) · split screen", marca: "principia", video: "midia/nichos/beleza/3-principia-v2-mate.mp4", capa: "midia/nichos/beleza/3.jpg" },
+               { titulo: "Garnier Hialurônico Toque Seco", formato: "B-roll narrado · gancho POV", formato_en: "Narrated B-roll · POV hook", marca: "garnier", video: "midia/nichos/beleza/4-garnier-mate.mp4", capa: "midia/nichos/beleza/4.jpg" }].concat(vids("beleza").slice(4)) },
     { nome: "Moda",            nome_en: "Fashion",          pasta: "moda",
       inclui: ["Roupas", "Acessórios", "Óculos"],            inclui_en: ["Clothing", "Accessories", "Eyewear"],
-      videos: [{ titulo: "1 conjunto, 3 lugares: academia, mercado e almoço", formato: "Produto na rua · vídeo conceito", formato_en: "Product on the street · concept video", video: "midia/nichos/moda/1-conjunto-v2.mp4", capa: "midia/nichos/moda/1.jpg" }].concat(vids("moda").slice(1)) },
+      videos: [{ titulo: "1 conjunto, 3 lugares: academia, mercado e almoço", formato: "Produto na rua · vídeo conceito", formato_en: "Product on the street · concept video", video: "midia/nichos/moda/1-conjunto-v2-mate.mp4", capa: "midia/nichos/moda/1.jpg" }].concat(vids("moda").slice(1)) },
     { nome: "Casa & Comida",   nome_en: "Home & Food",      pasta: "casa-e-comida",
       inclui: ["Casa e decoração", "Comida", "Bebidas"],     inclui_en: ["Home & decor", "Food", "Drinks"],
-      videos: [{ titulo: "OMO Todo Ciclo em pó", formato: "Review · B-roll narrado", formato_en: "Review · narrated B-roll", marca: "omo", video: "midia/nichos/casa-e-comida/1.mp4", capa: "midia/nichos/casa-e-comida/1.jpg" },
-               { titulo: "Heineken 0.0: F1 em casa", formato: "B-roll narrado · gancho POV", formato_en: "Narrated B-roll · POV hook", marca: "heineken", video: "midia/nichos/casa-e-comida/2.mp4", capa: "midia/nichos/casa-e-comida/2.jpg" },
-               { titulo: "Cif Limpeza Milagrosa: 3 descobertas num fogão só", formato: "Série de descobertas · antes e depois", formato_en: "Discovery series · before and after", marca: "cif", video: "midia/nichos/casa-e-comida/3.mp4", capa: "midia/nichos/casa-e-comida/3.jpg" }].concat(vids("casa-e-comida").slice(3)) },
+      videos: [{ titulo: "OMO Todo Ciclo em pó", formato: "Review · B-roll narrado", formato_en: "Review · narrated B-roll", marca: "omo", video: "midia/nichos/casa-e-comida/1-mate.mp4", capa: "midia/nichos/casa-e-comida/1.jpg" },
+               { titulo: "Heineken 0.0: F1 em casa", formato: "B-roll narrado · gancho POV", formato_en: "Narrated B-roll · POV hook", marca: "heineken", video: "midia/nichos/casa-e-comida/2-mate.mp4", capa: "midia/nichos/casa-e-comida/2.jpg" },
+               { titulo: "Cif Limpeza Milagrosa: 3 descobertas num fogão só", formato: "Série de descobertas · antes e depois", formato_en: "Discovery series · before and after", marca: "cif", video: "midia/nichos/casa-e-comida/3-mate.mp4", capa: "midia/nichos/casa-e-comida/3.jpg" }].concat(vids("casa-e-comida").slice(3)) },
     { nome: "Fitness & Saúde", nome_en: "Fitness & Health", pasta: "fitness-e-saude",
       inclui: ["Fitness", "Suplementos"],                    inclui_en: ["Fitness", "Supplements"],
-      videos: [{ titulo: "Bold Doce de Leite", formato: "Review · B-roll narrado", formato_en: "Review · narrated B-roll", marca: "bold", video: "midia/destaques/2.mp4", capa: "midia/destaques/2.jpg" },
-               { titulo: "Growth Whey Protein 80% Chocolate com Morango", formato: "Personagem · cena encenada", formato_en: "Character · acted scene", marca: "growth", video: "midia/nichos/fitness-e-saude/2-growth-legenda.mp4", capa: "midia/nichos/fitness-e-saude/2.jpg" },
-               { titulo: "BigBoom Creatina 3 em 1 Melancia: o que tem dentro de 1 dose", formato: "Comparação com números · unboxing", formato_en: "Numbers comparison · unboxing", marca: "bigboom", video: "midia/nichos/fitness-e-saude/3-bigboom.mp4", capa: "midia/nichos/fitness-e-saude/3.jpg" }].concat(vids("fitness-e-saude").slice(3)) },
+      videos: [{ titulo: "Bold Doce de Leite", formato: "Review · B-roll narrado", formato_en: "Review · narrated B-roll", marca: "bold", video: "midia/destaques/2-mate.mp4", capa: "midia/destaques/2.jpg" },
+               { titulo: "Growth Whey Protein 80% Chocolate com Morango", formato: "Personagem · cena encenada", formato_en: "Character · acted scene", marca: "growth", video: "midia/nichos/fitness-e-saude/2-growth-legenda-mate.mp4", capa: "midia/nichos/fitness-e-saude/2.jpg" },
+               { titulo: "BigBoom Creatina 3 em 1 Melancia: o que tem dentro de 1 dose", formato: "Comparação com números · unboxing", formato_en: "Numbers comparison · unboxing", marca: "bigboom", video: "midia/nichos/fitness-e-saude/3-bigboom-mate.mp4", capa: "midia/nichos/fitness-e-saude/3.jpg" }].concat(vids("fitness-e-saude").slice(3)) },
     { nome: "Lifestyle",       nome_en: "Lifestyle",        pasta: "lifestyle",
       inclui: ["Maternidade", "Viagem"],                     inclui_en: ["Motherhood", "Travel"],
-      videos: [{ titulo: "Gatorade Morango e Maracujá: o placar do suor de uma mãe que treina", formato: "Vlog \"um dia como…\" · B-roll narrado", formato_en: "\"Day in the life\" vlog · narrated B-roll", marca: "gatorade", video: "midia/nichos/lifestyle/1-gatorade.mp4", capa: "midia/nichos/lifestyle/1.jpg" }].concat(vids("lifestyle").slice(1)) },
+      videos: [{ titulo: "Gatorade Morango e Maracujá: o placar do suor de uma mãe que treina", formato: "Vlog \"um dia como…\" · B-roll narrado", formato_en: "\"Day in the life\" vlog · narrated B-roll", marca: "gatorade", video: "midia/nichos/lifestyle/1-gatorade-mate.mp4", capa: "midia/nichos/lifestyle/1.jpg" }].concat(vids("lifestyle").slice(1)) },
     { nome: "Tech & Carros",   nome_en: "Tech & Cars",      pasta: "tech-e-carros",
       inclui: ["Tech", "Carros"],                            inclui_en: ["Tech", "Cars"], videos: vids("tech-e-carros") }
   ],
