@@ -1051,7 +1051,10 @@ const MARCAS = {
              conceito: "O placar do suor", conceito_en: "The sweat scoreboard" },
   basike: { nome: "Basike", logo: "midia/marcas/basike.png", fundo: "#FFFFFF", cores: ["#E97A30", "#231F20", "#FFFFFF"],
              estilo: "Tech e prática", estilo_en: "Tech and practical", tom: "Direto, de criadora para criadora", tom_en: "Straightforward, creator to creator",
-             conceito: "Tentei fugir do meu cinegrafista com IA", conceito_en: "I tried to escape my AI camera operator" }
+             conceito: "Tentei fugir do meu cinegrafista com IA", conceito_en: "I tried to escape my AI camera operator" },
+  "seara-gourmet": { nome: "Seara Gourmet", logo: "midia/marcas/seara-gourmet.png", fundo: "#2B1E16", cores: ["#C8102E", "#2B1E16", "#F0E4CD"],
+             estilo: "Elegante e acolhedora", estilo_en: "Elegant and welcoming", tom: "Sofisticado e sensorial", tom_en: "Sophisticated and sensory",
+             conceito: "12 meses × 12 segundos", conceito_en: "12 months × 12 seconds" }
 };
 
 const DADOS = {
@@ -1136,6 +1139,7 @@ const DADOS = {
   // Link de uma aba pra mandar nas plataformas: seusite/?c=PASTA (ex.: ?c=beleza). Também aceita ?c=skincare.
   // Fotos dela com o produto de cada vídeo (midia/fotos/). foto | marca | produto
   fotos: [
+    { foto: "midia/fotos/14-seara.jpg",    marca: "seara-gourmet", produto: "Jamón Serrano", produto_en: "Jamón Serrano" },
     { foto: "midia/fotos/13-basike.jpg",   marca: "basike",       produto: "Tripé inteligente com rastreamento facial IA", produto_en: "Smart tripod with AI face tracking" },
     { foto: "midia/fotos/12-gatorade.jpg", marca: "gatorade",     produto: "Isotônico Morango e Maracujá", produto_en: "Strawberry Passion Fruit sports drink" },
     { foto: "midia/fotos/11-moda.jpg",     marca: "", rotulo: "Moda", rotulo_en: "Fashion", produto: "1 conjunto, 3 lugares (vídeo conceito)", produto_en: "1 set, 3 places (concept video)" },
@@ -1165,7 +1169,8 @@ const DADOS = {
       inclui: ["Casa e decoração", "Comida", "Bebidas"],     inclui_en: ["Home & decor", "Food", "Drinks"],
       videos: [{ titulo: "OMO Todo Ciclo em pó", formato: "Review · B-roll narrado", formato_en: "Review · narrated B-roll", marca: "omo", video: "midia/nichos/casa-e-comida/1-mate.mp4", capa: "midia/nichos/casa-e-comida/1.jpg" },
                { titulo: "Heineken 0.0: F1 em casa", formato: "B-roll narrado · gancho POV", formato_en: "Narrated B-roll · POV hook", marca: "heineken", video: "midia/nichos/casa-e-comida/2-mate.mp4", capa: "midia/nichos/casa-e-comida/2.jpg" },
-               { titulo: "Cif Limpeza Milagrosa: 3 descobertas num fogão só", formato: "Série de descobertas · antes e depois", formato_en: "Discovery series · before and after", marca: "cif", video: "midia/nichos/casa-e-comida/3-mate.mp4", capa: "midia/nichos/casa-e-comida/3.jpg" }].concat(vids("casa-e-comida").slice(3)) },
+               { titulo: "Cif Limpeza Milagrosa: 3 descobertas num fogão só", formato: "Série de descobertas · antes e depois", formato_en: "Discovery series · before and after", marca: "cif", video: "midia/nichos/casa-e-comida/3-mate.mp4", capa: "midia/nichos/casa-e-comida/3.jpg" },
+               { titulo: "Seara Gourmet Jamón Serrano: 12 meses × 12 segundos", formato: "Receita ASMR · contagem regressiva", formato_en: "ASMR recipe · countdown", marca: "seara-gourmet", video: "midia/nichos/casa-e-comida/4-seara-jamon.mp4", capa: "midia/nichos/casa-e-comida/4.jpg" }].concat(vids("casa-e-comida").slice(4)) },
     { nome: "Fitness & Saúde", nome_en: "Fitness & Health", pasta: "fitness-e-saude",
       inclui: ["Fitness", "Suplementos"],                    inclui_en: ["Fitness", "Supplements"],
       videos: [{ titulo: "Bold Doce de Leite", formato: "Review · B-roll narrado", formato_en: "Review · narrated B-roll", marca: "bold", video: "midia/destaques/2-mate.mp4", capa: "midia/destaques/2.jpg" },
