@@ -1048,7 +1048,10 @@ const MARCAS = {
              conceito: "O que tem dentro de 1 dose", conceito_en: "What's inside one serving" },
   gatorade: { nome: "Gatorade", logo: "midia/marcas/gatorade.png", fundo: "#FFFFFF", cores: ["#F47B20", "#E8344E", "#111111"],
              estilo: "Esportiva e intensa", estilo_en: "Sporty and intense", tom: "Direto, de treino", tom_en: "Direct, gym energy",
-             conceito: "O placar do suor", conceito_en: "The sweat scoreboard" }
+             conceito: "O placar do suor", conceito_en: "The sweat scoreboard" },
+  basike: { nome: "Basike", logo: "midia/marcas/basike.png", fundo: "#FFFFFF", cores: ["#E97A30", "#231F20", "#FFFFFF"],
+             estilo: "Tech e prática", estilo_en: "Tech and practical", tom: "Direto, de criadora para criadora", tom_en: "Straightforward, creator to creator",
+             conceito: "Tentei fugir do meu cinegrafista com IA", conceito_en: "I tried to escape my AI camera operator" }
 };
 
 const DADOS = {
@@ -1133,6 +1136,7 @@ const DADOS = {
   // Link de uma aba pra mandar nas plataformas: seusite/?c=PASTA (ex.: ?c=beleza). Também aceita ?c=skincare.
   // Fotos dela com o produto de cada vídeo (midia/fotos/). foto | marca | produto
   fotos: [
+    { foto: "midia/fotos/13-basike.jpg",   marca: "basike",       produto: "Tripé inteligente com rastreamento facial IA", produto_en: "Smart tripod with AI face tracking" },
     { foto: "midia/fotos/12-gatorade.jpg", marca: "gatorade",     produto: "Isotônico Morango e Maracujá", produto_en: "Strawberry Passion Fruit sports drink" },
     { foto: "midia/fotos/11-moda.jpg",     marca: "", rotulo: "Moda", rotulo_en: "Fashion", produto: "1 conjunto, 3 lugares (vídeo conceito)", produto_en: "1 set, 3 places (concept video)" },
     { foto: "midia/fotos/10-bigboom.jpg",  marca: "bigboom",      produto: "Creatina 3 em 1 Melancia", produto_en: "3-in-1 Creatine, Watermelon" },
@@ -1171,7 +1175,8 @@ const DADOS = {
       inclui: ["Maternidade", "Viagem"],                     inclui_en: ["Motherhood", "Travel"],
       videos: [{ titulo: "Gatorade Morango e Maracujá: o placar do suor de uma mãe que treina", formato: "Vlog \"um dia como…\" · B-roll narrado", formato_en: "\"Day in the life\" vlog · narrated B-roll", marca: "gatorade", video: "midia/nichos/lifestyle/1-gatorade-mate.mp4", capa: "midia/nichos/lifestyle/1.jpg" }].concat(vids("lifestyle").slice(1)) },
     { nome: "Tech & Carros",   nome_en: "Tech & Cars",      pasta: "tech-e-carros",
-      inclui: ["Tech", "Carros"],                            inclui_en: ["Tech", "Cars"], videos: vids("tech-e-carros") }
+      inclui: ["Tech", "Carros"],                            inclui_en: ["Tech", "Cars"],
+      videos: [{ titulo: "Basike Tripé com IA: tentei fugir do meu cinegrafista", formato: "Falado para a câmera (selfie) · teste · multicenas", formato_en: "Talking to camera (selfie) · test · multi-scene", marca: "basike", video: "midia/nichos/tech-e-carros/1-basike.mp4", capa: "midia/nichos/tech-e-carros/1.jpg" }].concat(vids("tech-e-carros").slice(1)) }
   ],
 
   // Depoimentos REAIS de marcas. Nunca invente. Enquanto estiver vazio,
