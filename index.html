@@ -1054,7 +1054,10 @@ const MARCAS = {
              conceito: "Tentei fugir do meu cinegrafista com IA", conceito_en: "I tried to escape my AI camera operator" },
   "seara-gourmet": { nome: "Seara Gourmet", logo: "midia/marcas/seara-gourmet.png", fundo: "#2B1E16", cores: ["#C8102E", "#2B1E16", "#F0E4CD"],
              estilo: "Elegante e acolhedora", estilo_en: "Elegant and welcoming", tom: "Sofisticado e sensorial", tom_en: "Sophisticated and sensory",
-             conceito: "12 meses × 12 segundos", conceito_en: "12 months × 12 seconds" }
+             conceito: "12 meses × 12 segundos", conceito_en: "12 months × 12 seconds" },
+  garmin: { nome: "Garmin", logo: "midia/marcas/garmin.png", fundo: "#FFFFFF", cores: ["#000000", "#FFFFFF"],
+             estilo: "Esportiva e minimalista", estilo_en: "Sporty and minimalist", tom: "Direto, de quem treina", tom_en: "Direct, from someone who trains",
+             conceito: "Eu só aperto o botão e vou", conceito_en: "I just press the button and go" }
 };
 
 const DADOS = {
@@ -1139,6 +1142,7 @@ const DADOS = {
   // Link de uma aba pra mandar nas plataformas: seusite/?c=PASTA (ex.: ?c=beleza). Também aceita ?c=skincare.
   // Fotos dela com o produto de cada vídeo (midia/fotos/). foto | marca | produto
   fotos: [
+    { foto: "midia/fotos/15-garmin.jpg",   marca: "garmin",       produto: "Forerunner 55, relógio de corrida com GPS", produto_en: "Forerunner 55 GPS running watch" },
     { foto: "midia/fotos/14-seara.jpg",    marca: "seara-gourmet", produto: "Jamón Serrano", produto_en: "Jamón Serrano" },
     { foto: "midia/fotos/13-basike.jpg",   marca: "basike",       produto: "Tripé inteligente com rastreamento facial IA", produto_en: "Smart tripod with AI face tracking" },
     { foto: "midia/fotos/12-gatorade.jpg", marca: "gatorade",     produto: "Isotônico Morango e Maracujá", produto_en: "Strawberry Passion Fruit sports drink" },
@@ -1181,7 +1185,8 @@ const DADOS = {
       videos: [{ titulo: "Gatorade Morango e Maracujá: o placar do suor de uma mãe que treina", formato: "Vlog \"um dia como…\" · B-roll narrado", formato_en: "\"Day in the life\" vlog · narrated B-roll", marca: "gatorade", video: "midia/nichos/lifestyle/1-gatorade-mate.mp4", capa: "midia/nichos/lifestyle/1.jpg" }].concat(vids("lifestyle").slice(1)) },
     { nome: "Tech",            nome_en: "Tech",             pasta: "tech",
       inclui: ["Tech", "Apps"],                              inclui_en: ["Tech", "Apps"],
-      videos: [{ titulo: "Basike Tripé com IA: tentei fugir do meu cinegrafista", formato: "Falado para a câmera (selfie) · teste · multicenas", formato_en: "Talking to camera (selfie) · test · multi-scene", marca: "basike", video: "midia/nichos/tech/1-basike.mp4", capa: "midia/nichos/tech/1.jpg" }].concat(vids("tech").slice(1)) }
+      videos: [{ titulo: "Basike Tripé com IA: tentei fugir do meu cinegrafista", formato: "Falado para a câmera (selfie) · teste · multicenas", formato_en: "Talking to camera (selfie) · test · multi-scene", marca: "basike", video: "midia/nichos/tech/1-basike.mp4", capa: "midia/nichos/tech/1.jpg" },
+               { titulo: "Garmin Forerunner 55: eu só aperto o botão e vou", formato: "Anúncio de conversão · narração em off · multicenas", formato_en: "Conversion ad · voiceover · multi-scene", marca: "garmin", video: "midia/nichos/tech/2-garmin.mp4", capa: "midia/nichos/tech/2.jpg" }].concat(vids("tech").slice(2)) }
   ],
 
   // Depoimentos REAIS de marcas. Nunca invente. Enquanto estiver vazio,
