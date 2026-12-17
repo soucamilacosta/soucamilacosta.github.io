@@ -869,8 +869,8 @@ function abrirNicho(i, mudarLink) {
   const pasta = 'midia/nichos/' + (n.pasta || slug(n.nome)) + '/';
   const videos = n.videos || [];
   let falhas = 0;
-  const checar = () => aviso.classList.toggle('on', (videos.length - falhas) < 3);
-  const total = Math.max(3, videos.length);
+  const checar = () => aviso.classList.toggle('on', (videos.length - falhas) < 0);
+  const total = Math.max(0, videos.length);
   for (let k = 0; k < total; k++) {
     const v = videos[k] || { video: '' };
     const numero = String(k + 1).padStart(2, '0');
