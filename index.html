@@ -321,6 +321,8 @@ body.travado{overflow:hidden}
   .abas::-webkit-scrollbar{display:none}
   .aba{padding:10px 14px}
   .nicho-grade{grid-template-columns:1fr 1fr;gap:12px}
+  .marca-basike .logo{flex:0 1 92px;min-width:0}
+  .marca-basike .info{flex:1 1 0;min-width:min-content}
   form.orc{grid-template-columns:1fr;padding:24px 18px}
   .faq{grid-template-columns:1fr;gap:0}
   .duvida{padding-bottom:18px}
@@ -334,6 +336,11 @@ body.travado{overflow:hidden}
 }
 
 /* quem pediu menos movimento: sem animação */
+@media (max-width:380px){
+  .marca-basike{flex-direction:column;align-items:flex-start}
+  .marca-basike .logo{flex:0 0 52px;width:92px}
+  .marca-basike .info{flex:none;width:100%}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
@@ -808,11 +815,11 @@ function montarMarcas() {
 function cardMarca(chave) {
   const m = MARCAS[chave];
   if (!m) return null;
-  const c = el('div', 'marca-card');
+  const c = el('div', 'marca-card marca-' + chave);
   const cores = (m.cores || []).map(h => '<i style="background:' + esc(h) + '" title="' + esc(h) + '"></i>').join('');
   c.innerHTML = '<div class="logo" style="background:' + esc(m.fundo || '#fff') + '"><img src="' + esc(m.logo) + '" alt="' + esc(m.nome) + '" loading="lazy"></div>' +
     '<div class="info"><div class="nome">' + esc(m.nome) + '</div><div class="cores">' + cores + '</div>' +
-    '<div>' + esc(tr(m, 'estilo')) + ' · ' + esc(tr(m, 'tom')) + '</div>' +
+    (m.estilo ? '<div>' + esc(tr(m, 'estilo')) + ' · ' + esc(tr(m, 'tom')) + '</div>' : '') +
     (m.conceito ? '<div class="conceito">“' + esc(tr(m, 'conceito')) + '”</div>' : '') + '</div>';
   return c;
 }
@@ -1058,9 +1065,7 @@ const MARCAS = {
   garmin: { nome: "Garmin", logo: "midia/marcas/garmin.png", fundo: "#FFFFFF", cores: ["#000000", "#FFFFFF"],
              estilo: "Esportiva e minimalista", estilo_en: "Sporty and minimalist", tom: "Direto, de quem treina", tom_en: "Direct, from someone who trains",
              conceito: "Eu só aperto o botão e vou", conceito_en: "I just press the button and go" },
-  shein: { nome: "SHEIN", logo: "midia/marcas/shein.png", fundo: "#FFFFFF", cores: ["#111111", "#FFFFFF"],
-             estilo: "Moda versátil", estilo_en: "Versatile fashion", tom: "Leve, de desafio", tom_en: "Light, challenge-style",
-             conceito: "Três rodadas, uma calça", conceito_en: "Three rounds, one pair of pants" }
+  shein: { nome: "SHEIN", logo: "midia/marcas/shein.png", fundo: "#FFFFFF", cores: ["#111111", "#FFFFFF"] }
 };
 
 const DADOS = {
