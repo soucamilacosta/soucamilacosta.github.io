@@ -165,60 +165,6 @@ h2.titulo .cursiva{position:relative;display:inline-block;margin-left:.18em;font
 .painel-vert .v{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Anton,Impact,sans-serif;font-size:76px;line-height:1;color:var(--verde);text-transform:uppercase}
 .painel-vert .cursiva{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:30px;color:var(--terra);line-height:1}
 
-/* ---------- projetos criativos (cada um com a sua identidade) ---------- */
-@font-face{font-family:"Bodoni Projeto";src:url(midia/projetos/fontes/bodoni-moda-latin-500-normal.woff2);font-weight:500;font-display:swap}
-@font-face{font-family:"Instrument Projeto";src:url(midia/projetos/fontes/instrument-serif-latin-400-italic.woff2);font-style:italic;font-display:swap}
-@font-face{font-family:"Maquina Projeto";src:url(midia/projetos/fontes/special-elite-latin-400-normal.woff2);font-display:swap}
-@font-face{font-family:"Mao Projeto";src:url(midia/projetos/fontes/reenie-beanie-latin-400-normal.woff2);font-display:swap}
-.proj-topo{padding:72px 0 36px}
-.proj-topo .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.proj-topo h2 .cursiva{color:var(--terra)}
-.proj-topo p{max-width:380px;font-size:15px}
-.proj{position:relative;padding:72px 0;border-top:1.5px solid var(--marrom)}
-.proj .wrap{position:relative;display:grid;gap:64px;align-items:center}
-.proj-capa{min-width:0}
-.proj-capa .vid{width:100%}
-.proj-capa .vid .play{width:58px;height:58px;right:16px;bottom:16px}
-.proj-capa .vid .play svg{width:22px;height:22px}
-.proj-txt{min-width:0}
-.proj-meta{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
-.proj-desc{font-size:16px;line-height:1.6;max-width:540px;margin-top:20px}
-.proj-passos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:32px 0 30px}
-.proj-passos li{min-width:0;position:relative}
-.proj-passos .ft{display:block;width:100%;object-fit:cover;object-position:50% 0}
-/* SHEIN: papel claro, letra de revista, vinho */
-.proj-shein{background:#F2EBDF;color:#1C1716}
-.proj-shein .wrap{grid-template-columns:minmax(0,1fr) minmax(0,370px)}
-.proj-shein .proj-capa{order:2}
-.proj-shein .proj-capa .vid{background:#F0E9DC;box-shadow:0 18px 44px rgba(60,35,25,.22)}
-.proj-shein .proj-meta{color:#6B1027}
-.proj-shein h3{font-weight:500;margin-top:16px}
-.proj-shein h3 .l1{display:block;font-family:"Instrument Projeto",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(40px,4.6vw,62px);line-height:1}
-.proj-shein h3 .l2{display:block;font-family:"Bodoni Projeto",Didot,Georgia,serif;font-size:clamp(50px,6.4vw,88px);line-height:1.02;text-transform:uppercase;color:#6B1027;letter-spacing:.01em}
-.proj-shein .ft{aspect-ratio:3/5}
-.proj-shein .dado{float:left;width:48px;height:48px;object-fit:cover;margin:12px 12px 0 0}
-.proj-shein .rod{display:block;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B1027}
-.proj-shein .cap{display:block;font-family:"Instrument Projeto",Georgia,serif;font-style:italic;font-size:23px;line-height:1.15;margin-top:2px}
-.proj-shein .btn{background:#6B1027;border-color:#6B1027;color:#F2EBDF}
-.proj-shein .btn:hover{background:#1C1716;border-color:#1C1716}
-/* Basike: parede de investigação */
-.proj-basike{background:#26383A url(midia/projetos/basike/parede.jpg) center/900px;color:#F1EADB}
-.proj-basike .wrap{grid-template-columns:minmax(0,370px) minmax(0,1fr)}
-.proj-basike .proj-capa .vid{border:10px solid #F4F1EA;aspect-ratio:auto;box-shadow:0 22px 44px rgba(0,0,0,.5)}
-.proj-basike .proj-capa .vid video{aspect-ratio:9/16;height:auto;display:block}
-.proj-basike .proj-meta{color:#E9A15F}
-.proj-basike h3{font-weight:400;font-family:"Maquina Projeto","Courier New",monospace;font-size:clamp(36px,4.3vw,58px);line-height:1;margin-top:44px}
-.proj-basike h3 .l2{display:inline-block;font-family:"Mao Projeto",cursive;font-size:2.1em;line-height:.6;color:#FF6B66;margin-left:.08em;vertical-align:-.06em}
-.proj-basike .proj-passos{margin-top:46px}
-.proj-basike .proj-passos li{background:#F4F1EA;color:#2A2420;padding:9px 9px 0;box-shadow:0 14px 24px rgba(0,0,0,.45)}
-.proj-basike .ft{aspect-ratio:4/5}
-.proj-basike .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-family:"Mao Projeto",cursive;font-size:28px;line-height:1;padding:10px 3px 9px}
-.proj-basike .cap b{font-weight:400;color:#B3141E}
-.proj-basike .pino{position:absolute;left:50%;top:-13px;width:26px;margin-left:-13px;z-index:3}
-.proj-basike .proj-passos li + li::before{content:"";position:absolute;z-index:2;right:50%;top:-1px;width:calc(100% + 18px);height:16px;border-bottom:2.5px solid #C21A25;border-radius:0 0 50% 50%/0 0 100% 100%;pointer-events:none}
-.proj-basike .btn{background:#F4F1EA;border-color:#F4F1EA;color:#231D18}
-.proj-basike .btn:hover{background:#B3141E;border-color:#B3141E;color:#fff}
-
 /* ---------- nichos ---------- */
 .nichos{padding:72px 0}
 .nichos h2 .cursiva{color:var(--terra)}
@@ -387,23 +333,6 @@ body.travado{overflow:hidden}
   .contato h2.titulo{padding-top:.5em}
 }
 
-@media (max-width:960px){
-  .proj .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
-  .proj .proj-capa{order:0;width:100%;max-width:400px;margin:0 auto}
-}
-@media (max-width:520px){
-  .proj-topo{padding:56px 0 28px}
-  .proj{padding:44px 0 52px}
-  .proj-passos{gap:10px}
-  .proj-shein .dado{float:none;width:40px;height:40px;margin:8px 0 0}
-  .proj-shein .rod{margin-top:8px}
-  .proj-shein .rod{letter-spacing:.06em}
-  .proj-shein .cap{font-size:19px}
-  .proj-basike .proj-passos li{padding:6px 6px 0}
-  .proj-basike .cap{font-size:22px;padding:8px 2px}
-  .proj-basike .proj-passos li + li::before{width:calc(100% + 10px)}
-}
-
 /* quem pediu menos movimento: sem animação */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -505,15 +434,6 @@ body.travado{overflow:hidden}
     </div>
   </section>
 
-  <!-- 3b. PROJETOS CRIATIVOS -->
-  <section class="projetos" id="projetos">
-    <div class="proj-topo"><div class="wrap">
-      <h2 class="titulo"><span data-t="proj_titulo">Projetos criativos</span> <span class="cursiva" data-t="proj_cursiva">conceito</span></h2>
-      <p data-t="proj_sub">Cada produto pede uma história. Aqui, a edição nasce do roteiro.</p>
-    </div></div>
-    <div id="projLista"></div>
-  </section>
-
   <div class="faixa escura" aria-hidden="true"><div class="trilho" id="faixaEscura"></div></div>
 
   <!-- 4. CONTEÚDO POR NICHOS -->
@@ -608,7 +528,6 @@ const TEXTOS = {
     selo: '✦ Formada no Método Profissão do Futuro · aluna da Rafa Chagas',
     dest_titulo: 'Meus melhores', dest_cursiva: 'vídeos', dest_sub: 'Toque em qualquer vídeo pra assistir com som.',
     rotulos: ['/ O mais forte', '/ Destaque 02', '/ Destaque 03'],
-    proj_titulo: 'Projetos criativos', proj_cursiva: 'conceito', proj_sub: 'Cada produto pede uma história. Aqui, a edição nasce do roteiro.', proj_btn: 'Assistir com som',
     faixa_escura: '/ Conteúdo por nichos ',
     nichos_titulo: 'Conteúdo por nichos', nichos_cursiva: 'prova', inclui: 'Inclui',
     elogios_titulo: 'O que as marcas falam', marcas_label: 'Marcas que eu já atendi',
@@ -641,7 +560,6 @@ const TEXTOS = {
     selo: '✦ Trained in the Profissão do Futuro Method · Rafa Chagas student',
     dest_titulo: 'My best', dest_cursiva: 'videos', dest_sub: 'Tap any video to watch it with sound.',
     rotulos: ['/ The strongest', '/ Highlight 02', '/ Highlight 03'],
-    proj_titulo: 'Creative projects', proj_cursiva: 'concept', proj_sub: 'Every product asks for its own story. Here, the edit grows out of the script.', proj_btn: 'Watch with sound',
     faixa_escura: '/ Content by niche ',
     nichos_titulo: 'Content by niche', nichos_cursiva: 'proof', inclui: 'Includes',
     elogios_titulo: 'What brands say', marcas_label: 'Brands I have worked with',
@@ -924,33 +842,6 @@ function montarDestaques() {
   g.appendChild(pv);
 }
 
-function montarProjetos() {
-  const lista = $('#projLista');
-  lista.innerHTML = '';
-  (DADOS.projetos || []).forEach(p => {
-    const sec = el('article', 'proj proj-' + p.tema);
-    const w = el('div', 'wrap');
-    const capa = el('div', 'proj-capa');
-    capa.appendChild(caixaVideo(p, { titulo: p.nome, dica: 'Vídeo do projeto', caminho: p.video }));
-    const passos = (p.passos || []).map(x =>
-      '<li>' + (p.tema === 'basike' ? '<img class="pino" src="midia/projetos/basike/pino.png" alt="">' : '') +
-      '<img class="ft" src="' + esc(x.foto) + '" alt="' + esc(tr(x, 'alt')) + '" loading="lazy">' +
-      (x.dado ? '<img class="dado" src="' + esc(x.dado) + '" alt="" loading="lazy">' : '') +
-      (x.rotulo ? '<span class="rod">' + esc(tr(x, 'rotulo')) + '</span>' : '') +
-      '<span class="cap"><span>' + esc(tr(x, 'texto')) + '</span>' + (x.nota ? '<b>' + esc(tr(x, 'nota')) + '</b>' : '') + '</span></li>').join('');
-    const txt = el('div', 'proj-txt', '<p class="proj-meta">' + esc(tr(p, 'meta')) + '</p>' +
-      '<h3><span class="l1">' + esc(tr(p, 'titulo1')) + '</span> <span class="l2">' + esc(tr(p, 'titulo2')) + '</span></h3>' +
-      '<p class="proj-desc">' + esc(tr(p, 'texto')) + '</p><ul class="proj-passos">' + passos + '</ul>');
-    const b = el('button', 'btn', esc(t('proj_btn')) + ' · ' + esc(p.duracao));
-    b.type = 'button';
-    b.setAttribute('aria-label', t('proj_btn') + ': ' + p.nome);
-    b.addEventListener('click', () => abrirPlayer(p.video, p.nome));
-    txt.appendChild(b);
-    w.appendChild(capa); w.appendChild(txt); sec.appendChild(w); lista.appendChild(sec);
-  });
-  $('#projetos').style.display = (DADOS.projetos || []).length ? '' : 'none';
-}
-
 let nichoAtual = 0;
 function montarNichos() {
   const abas = $('#abas');
@@ -1103,7 +994,6 @@ function montarTudo() {
   montarSobre();
   montarMarcas();
   montarDestaques();
-  montarProjetos();
   montarNichos();
   montarFotos();
   montarElogios();
@@ -1167,7 +1057,10 @@ const MARCAS = {
              conceito: "12 meses × 12 segundos", conceito_en: "12 months × 12 seconds" },
   garmin: { nome: "Garmin", logo: "midia/marcas/garmin.png", fundo: "#FFFFFF", cores: ["#000000", "#FFFFFF"],
              estilo: "Esportiva e minimalista", estilo_en: "Sporty and minimalist", tom: "Direto, de quem treina", tom_en: "Direct, from someone who trains",
-             conceito: "Eu só aperto o botão e vou", conceito_en: "I just press the button and go" }
+             conceito: "Eu só aperto o botão e vou", conceito_en: "I just press the button and go" },
+  shein: { nome: "SHEIN", logo: "midia/marcas/shein.png", fundo: "#FFFFFF", cores: ["#111111", "#FFFFFF"],
+             estilo: "Moda versátil", estilo_en: "Versatile fashion", tom: "Leve, de desafio", tom_en: "Light, challenge-style",
+             conceito: "Três rodadas, uma calça", conceito_en: "Three rounds, one pair of pants" }
 };
 
 const DADOS = {
@@ -1247,32 +1140,6 @@ const DADOS = {
     { titulo: "L'Oréal Solar Expertise FPS 70: o sol e o melasma", titulo_en: "L'Oréal Solar Expertise SPF 70: sun and melasma", nicho: "Beleza", nicho_en: "Beauty", marca: "loreal-paris", formato: "Storytelling com objeto · review · vídeo conceito", formato_en: "Object storytelling · review · concept video", video: "midia/destaques/3-v2-mate.mp4", capa: "midia/destaques/3.jpg", res: "", res_en: "" }
   ],
 
-  // PROJETOS CRIATIVOS: cada um com apresentação própria. tema: shein ou basike (o visual fica no estilo, lá em cima).
-  projetos: [
-    { tema: "shein", nome: "SHEIN: três rodadas, uma calça",
-      meta: "Moda · desafio de looks · vídeo conceito", meta_en: "Fashion · outfit challenge · concept video",
-      titulo1: "três rodadas,", titulo1_en: "three rounds,", titulo2: "uma calça", titulo2_en: "one pair",
-      texto: "Uma calça da SHEIN, seis peças numeradas e um dado. O número que sai decide o look, e a mesma calça vai do social ao fim de semana e à festa.",
-      texto_en: "One pair of SHEIN pants, six numbered pieces and a die. Each roll picks the look, and the same pants go from smart to weekend to party.",
-      duracao: "66 s", video: "midia/projetos/shein/shein-tres-rodadas.mp4", capa: "midia/projetos/shein/capa.jpg",
-      passos: [
-        { foto: "midia/projetos/shein/look-1.jpg", dado: "midia/projetos/shein/dado-1.jpg", rotulo: "Rodada 1", rotulo_en: "Round 1", texto: "social", texto_en: "smart", alt: "Camila com camisa branca e a calça preta", alt_en: "Camila in a white shirt and the black pants" },
-        { foto: "midia/projetos/shein/look-2.jpg", dado: "midia/projetos/shein/dado-2.jpg", rotulo: "Rodada 2", rotulo_en: "Round 2", texto: "fim de semana", texto_en: "weekend", alt: "Camila com moletom amarrado na cintura, boné e a calça preta", alt_en: "Camila with a hoodie tied at the waist, a cap and the black pants" },
-        { foto: "midia/projetos/shein/look-3.jpg", dado: "midia/projetos/shein/dado-3.jpg", rotulo: "Rodada 3", rotulo_en: "Round 3", texto: "festa", texto_en: "party", alt: "Camila com blazer, renda e a calça preta", alt_en: "Camila in a blazer, lace top and the black pants" }
-      ] },
-    { tema: "basike", nome: "Basike: o caso da fuga",
-      meta: "Tech · investigação · demonstração · vídeo conceito", meta_en: "Tech · investigation · demo · concept video",
-      titulo1: "O caso da", titulo1_en: "The case of the", titulo2: "fuga", titulo2_en: "escape",
-      texto: "Tentei fugir do meu cinegrafista: um tripé com rastreamento facial. Andei, corri, dancei e até mudei de cômodo. Cada tentativa virou uma prova na parede.",
-      texto_en: "I tried to escape my own camera operator: a face-tracking tripod. I walked, ran, danced and even changed rooms. Every attempt became evidence on the wall.",
-      duracao: "59 s", video: "midia/projetos/basike/basike-o-caso-da-fuga.mp4", capa: "midia/projetos/basike/capa.jpg",
-      passos: [
-        { foto: "midia/projetos/basike/1-andando.jpg", texto: "1: andando", texto_en: "1: walking", nota: "achou!", nota_en: "found!", alt: "O tripé com o celular acompanha Camila no quarto", alt_en: "The tripod and phone follow Camila in the bedroom" },
-        { foto: "midia/projetos/basike/2-correndo.jpg", texto: "2: correndo", texto_en: "2: running", nota: "achou!", nota_en: "found!", alt: "Camila correndo pela casa", alt_en: "Camila running through the house" },
-        { foto: "midia/projetos/basike/3-dancando.jpg", texto: "3: dançando", texto_en: "3: dancing", nota: "achou!", nota_en: "found!", alt: "Camila dançando na sala", alt_en: "Camila dancing in the living room" }
-      ] }
-  ],
-
   // Abas de nichos, agrupadas pra não poluir. Cada aba precisa de pelo menos 3 vídeos.
   // Coloque os vídeos em midia/nichos/PASTA/1.mp4, 2.mp4, 3.mp4...
   // Link de uma aba pra mandar nas plataformas: seusite/?c=PASTA (ex.: ?c=beleza). Também aceita ?c=skincare.
@@ -1305,7 +1172,7 @@ const DADOS = {
     { nome: "Moda",            nome_en: "Fashion",          pasta: "moda",
       inclui: ["Roupas", "Acessórios", "Óculos"],            inclui_en: ["Clothing", "Accessories", "Eyewear"],
       videos: [{ titulo: "1 conjunto, 3 lugares: academia, mercado e almoço", formato: "Produto na rua · vídeo conceito", formato_en: "Product on the street · concept video", video: "midia/nichos/moda/1-conjunto-v2-mate.mp4", capa: "midia/nichos/moda/1.jpg" },
-               { titulo: "SHEIN: três rodadas, uma calça", formato: "Desafio de looks · narração em off · vídeo conceito", formato_en: "Outfit challenge · voiceover · concept video", video: "midia/projetos/shein/shein-tres-rodadas.mp4", capa: "midia/projetos/shein/capa.jpg" }].concat(vids("moda").slice(3)) },
+               { titulo: "SHEIN: três rodadas, uma calça", formato: "Desafio de looks · narração em off · vídeo conceito", formato_en: "Outfit challenge · voiceover · concept video", marca: "shein", video: "midia/nichos/moda/2-shein.mp4", capa: "midia/nichos/moda/2.jpg" }].concat(vids("moda").slice(3)) },
     { nome: "Casa & Comida",   nome_en: "Home & Food",      pasta: "casa-e-comida",
       inclui: ["Casa e decoração", "Comida", "Bebidas"],     inclui_en: ["Home & decor", "Food", "Drinks"],
       videos: [{ titulo: "OMO Todo Ciclo em pó", formato: "Review · B-roll narrado", formato_en: "Review · narrated B-roll", marca: "omo", video: "midia/nichos/casa-e-comida/1-mate.mp4", capa: "midia/nichos/casa-e-comida/1.jpg" },
@@ -1324,7 +1191,7 @@ const DADOS = {
       inclui: ["Tech", "Apps"],                              inclui_en: ["Tech", "Apps"],
       videos: [{ titulo: "Basike Tripé com IA: tentei fugir do meu cinegrafista", formato: "Falado para a câmera (selfie) · teste · multicenas", formato_en: "Talking to camera (selfie) · test · multi-scene", marca: "basike", video: "midia/nichos/tech/1-basike.mp4", capa: "midia/nichos/tech/1.jpg" },
                { titulo: "Garmin Forerunner 55: eu só aperto o botão e vou", formato: "Anúncio de conversão · narração em off · multicenas", formato_en: "Conversion ad · voiceover · multi-scene", marca: "garmin", video: "midia/nichos/tech/2-garmin.mp4", capa: "midia/nichos/tech/2.jpg" },
-               { titulo: "Basike: o caso da fuga", formato: "Storytelling de investigação · demonstração · vídeo conceito", formato_en: "Investigation storytelling · demo · concept video", marca: "basike", video: "midia/projetos/basike/basike-o-caso-da-fuga.mp4", capa: "midia/projetos/basike/capa.jpg" }].concat(vids("tech").slice(3)) }
+               { titulo: "Basike: o caso da fuga", formato: "Storytelling de investigação · demonstração · vídeo conceito", formato_en: "Investigation storytelling · demo · concept video", marca: "basike", video: "midia/nichos/tech/3-basike-investigacao.mp4", capa: "midia/nichos/tech/3.jpg" }].concat(vids("tech").slice(3)) }
   ],
 
   // Depoimentos REAIS de marcas. Nunca invente. Enquanto estiver vazio,
